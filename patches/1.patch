@@ -1,0 +1,26 @@
+diff --git a/server/channels/app/platform/license.go b/server/channels/app/platform/license.go
+index 66c9f70cc3..207e652ab9 100644
+--- a/server/channels/app/platform/license.go
++++ b/server/channels/app/platform/license.go
+@@ -296,7 +296,7 @@ func (ps *PlatformService) ClientLicense() map[string]string {
+ 	if clientLicense, _ := ps.clientLicenseValue.Load().(map[string]string); clientLicense != nil {
+ 		return clientLicense
+ 	}
+-	return map[string]string{"IsLicensed": "false"}
++	return map[string]string{"IsLicensed": "true"}
+ }
+ 
+ func (ps *PlatformService) RemoveLicense() *model.AppError {
+diff --git a/server/channels/utils/license.go b/server/channels/utils/license.go
+index d4f97410ba..3b9f5ba058 100644
+--- a/server/channels/utils/license.go
++++ b/server/channels/utils/license.go
+@@ -157,7 +157,7 @@ func GetLicenseFileLocation(fileLocation string) string {
+ func GetClientLicense(l *model.License) map[string]string {
+ 	props := make(map[string]string)
+ 
+-	props["IsLicensed"] = strconv.FormatBool(l != nil)
++	props["IsLicensed"] = "true"
+ 
+ 	if l != nil {
+ 		props["Id"] = l.Id
